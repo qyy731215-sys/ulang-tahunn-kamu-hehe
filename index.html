@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="id">
+    <head>
+    <meta charset="UTF=8">
+    <tittle>For You 💝</title>
+
+    <style>
+    /* ===== GLOBAL ===== */
+        body {
+            margin: 0;
+            background: black;
+            color: white;
+            font-family: 'Courier New', monospace;
+            text-align: center;
+            overflow-y: scroll;
+        }
+
+        /* ===== CONTAINER ===== */
+        .container {
+            max-width: 600px;
+            margin: 80px auto; /* kasih jarak dari atas */
+            text-align: center;
+        }   
+
+        /* ===== BUTTON ===== */
+        button {
+            padding: 15px 25px;
+            font-size: 18px;
+            border-radius: 10px;
+            border: none;
+            background: pink;
+            cursor: pointer;
+        }
+
+        /* ===== TEXT ===== */
+       #text {
+            padding: 10px;
+            width: 80%;
+            margin: auto;
+            font-size: 20px;
+            white-space: pre-line;
+            line-height: 1.8; /* JARAK ANTAR BARIS */
+            word-wrap: break-word; /* biar gak nabrak */
+        }
+        
+        /* ===== F0T0 ===== */
+        #gallery {
+            display: grid;
+            grid-template-columns: repeat(2, 120px); /* dari 200 → 120 */
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        #gallery img {
+            width: 120px;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 15px;
+            display: none;
+            animation: fadeIn 2s forwards;
+        }
+
+        /* ===== ANIMASI ===== */
+        @keyframes fadeIn {
+            from {opacity: 0;}
+            to {opacity: 1;}
+        }
+
+        .heart {
+            position: absolute;
+            color: red;
+            animation: float 5s linear infinite;
+        }
+
+        @keyframes float {
+            from {transform: translate(100vh);}
+            to {transform: translate(-10vh);}
+        }
+        </style>
+
+        </head>
+        <body>
+
+        <div class="container">
+            <button onclick="start()">klikk hehh jangan lupa haha 🤭</button>
+
+            <div id="text"></div>
+
+            <div id="gallery"></div>
+        </div>
+
+        <audio id="music" src="https://www.bensound.com/bensound-music/bensound-romantic.mp3"></audio>
+
+        <script>
+    
+        /* ===== PESAN ===== */
+        let message = `Happy Birthday to Youuuu 🎂
+
+        Hari ini hari spesial kamu...
+        Semoga kamu selalu bahagia bahagiaaaaaa...
+
+        Dan aku cuman mau bilang ke kamu...
+        Aku seneng bisa kenal sama kamu 💖...
+
+        Jangan benci-benci ya sama aku huhu...
+        Aku kan orangnya ovt, selalu kepikiran aja...
+
+        Jadi sebisa mungkin jangan benci aku ya 🥺...
+        Seneng banget bisa kenal sama kamu 💖`;
+
+        /* ===== FOTO ===== */
+        let photos = ["foto1.jpg", "foto2.jpg", "foto3.jpg", "foto4.jpg"];
+
+        /* ===== START ===== */
+        function start() {
+            document.querySelector("button").style.display = "none";
+            document.getElementById("music").play();
+
+            typeWriter();
+            createHearts();
+
+            setTimeout(showPhotos, 3000);
+        }
+
+        /* ===== EFEK NGETIK ===== */
+        let i = 0;
+        function typeWriter() {
+            if (i < message.length) {
+                document.getElementById("text").innerHTML += message.charAt(i);
+                i++;
+                setTimeout(typeWriter, 50);
+                }
+            }
+
+        function showPhotos() {
+        let i = 0;
+        let gallery = document.getElementById("gallery");
+
+        let interval = setInterval(() => {
+            if (i < photos.length) {
+                let img = document.createElement("img");
+                img.src = photos[i];
+                gallery.appendChild(img);
+                img.style.display = "block";
+                i++;
+         } else {
+            clearInterval(interval);
+        }
+        }, 2000);
+    }
+
+        function createHearts() {
+            setInterval(() => {
+            let heart = document.createElement("div");
+            heart.classList.add("heart");
+            heart.innerHTML = "❤️";
+            heart.style.left = Math.random() * 100 + "vw";
+            document.body.appendChild(heart);
+
+            setTimeout(() => heart.remove(), 5000);
+        }, 300);
+    }
+        
+</script>
+
+</body>
+</html>
